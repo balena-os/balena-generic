@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.1.2+rev2
+## (2026-12-07)
+
+* update kernel to 6.18.65 for CVE-2026-139281 [Kyle Harding]
+
 # v9.1.2+rev1
 ## (2026-11-26)
 

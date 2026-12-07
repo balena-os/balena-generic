@@ -1,4 +1,27 @@
 - commits:
+    - subject: update kernel to 6.18.65 for CVE-2026-139281
+      hash: fff152a7643fd446f99b345bf9444ececddb4ec3
+      body: |
+        Bump ahead of OE-core (still on 6.18.63) to pick up the fix for
+        CVE-2026-139281, fixed upstream in 6.18.65.
+
+        SRCREV_meta moves to the yocto-kernel-cache yocto-6.18 head, which
+        bumps kver to 6.18.65. The qemumips/qemumips64 SRCREVs are left as
+        OE-core has them.
+
+        Checked the v6.18.63..v6.18.65 Kconfig diff: no new options need
+        BALENA_CONFIGS changes.
+      footer:
+        Changelog-entry: update kernel to 6.18.65 for CVE-2026-139281
+        changelog-entry: update kernel to 6.18.65 for CVE-2026-139281
+        Signed-off-by: Kyle Harding <kyle@balena.io>
+        signed-off-by: Kyle Harding <kyle@balena.io>
+      author: Kyle Harding
+      nested: []
+  version: 9.1.2+rev2
+  title: ""
+  date: 2026-12-07T09:14:14.480Z
+- commits:
     - subject: Update balena-yocto-scripts to 6fb8bd255436e8e4d330e78bbce67fd08363558b
       hash: 680a41d41ecc0250516da65e1eba733b7c8559fa
       body: Update balena-yocto-scripts

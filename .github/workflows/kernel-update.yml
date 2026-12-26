@@ -1,0 +1,31 @@
+name: Kernel update
+
+on:
+  # Run at 03:00 every day
+  schedule:
+    - cron: "0 3 * * *"
+
+  # TEST: run on each push of the pilot branch. Drop before merge.
+  push:
+    branches: [alexgg/kernel-update-workflow]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+    inputs:
+      report_only:
+        description: Run the checks only. Do not push and do not open a pull request.
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  kernel-update:
+    name: Kernel update
+    # UP: the unmerged github-workflows branch. Use the master SHA after merge.
+    uses: balena-os/github-workflows/.github/workflows/kernel-update.yml@942ecafd9872f6408d21a20693c3a26f8a33b90a # alexgg/kernel-update-static-discovery
+    secrets: inherit
+    with:
+      # A scheduled run always reports only. A manual run takes the value of the input, so
+      # the pilot can try a write run by hand first. Phase 2 flips the scheduled run to
+      # write mode by replacing this line with "report_only: false".
+      report_only: ${{ github.event_name != 'workflow_dispatch' || inputs.report_only }}
